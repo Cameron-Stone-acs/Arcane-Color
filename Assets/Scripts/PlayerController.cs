@@ -15,6 +15,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveAcceleration;
     [SerializeField] private float maxSpeed;
     [SerializeField] private float jumpHeight;
+    [SerializeField] private float groundedDrag;
+    [SerializeField] private float airDrag;
+    [SerializeField] private float maxSpeedDrag;
 
 
     private float moveForwardAmount;
@@ -22,6 +25,8 @@ public class PlayerController : MonoBehaviour
     private float jump;
 
     private Vector3 movement;
+
+    public Vector3 Velocity;
 
     void Awake()
     {
@@ -37,6 +42,8 @@ public class PlayerController : MonoBehaviour
         if (jumpAction.WasPressedThisFrame() && gd.isGrounded) jump = 1f;
 
         movement = transform.forward * moveForwardAmount + transform.right * moveStrafeAmount;
+
+        Velocity = rb.linearVelocity;
     }
 
     private void FixedUpdate()
@@ -48,5 +55,11 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(transform.up * jump * jumpHeight);
             jump = 0f;
         }
+
+        if (gd.isGrounded && Velocity.x + Velocity.z < -0.5f && Velocity.x + Velocity.z > 0.5) rb.AddForce(new Vector3(Velocity.x * -groundedDrag, 0, Velocity.z * -groundedDrag));
+        else rb.AddForce(new Vector3(Velocity.x * -airDrag,0, Velocity.z * -airDrag));
+        if (Velocity.x + Velocity.z > maxSpeed) rb.AddForce(new Vector3(movement.x * -maxSpeedDrag, 0f, movement.z * -maxSpeedDrag));
+        if ((Velocity.x + Velocity.z > -0.05f && Velocity.x + Velocity.z < 0.05) && movement == Vector3.zero) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+
     }
 }

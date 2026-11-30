@@ -129,9 +129,9 @@ GameObject:
   m_Component:
   - component: {fileID: 274541631}
   - component: {fileID: 274541630}
-  - component: {fileID: 274541629}
   - component: {fileID: 274541628}
   - component: {fileID: 274541632}
+  - component: {fileID: 274541633}
   m_Layer: 0
   m_Name: ' Player Physics Model'
   m_TagString: Untagged
@@ -166,29 +166,6 @@ MonoBehaviour:
   yRotationLimit: 89.9
   upDown: 0
   leftRight: 1
---- !u!136 &274541629
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 274541627}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &274541630
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -198,7 +175,7 @@ Rigidbody:
   m_GameObject: {fileID: 274541627}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 9
+  m_LinearDamping: 1
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -269,9 +246,36 @@ MonoBehaviour:
     m_Priority: 0
   rb: {fileID: 274541630}
   gd: {fileID: 1166949561}
-  moveAcceleration: 10000
-  maxSpeed: 10000
-  jumpHeight: 100
+  moveAcceleration: 1000
+  maxSpeed: 1000
+  jumpHeight: 300
+  groundedDrag: 5
+  airDrag: 2
+  maxSpeedDrag: 5
+  Velocity: {x: 0, y: 0, z: 0}
+--- !u!136 &274541633
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274541627}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &387169269
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,7 +302,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 387169269}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: d6b6d17da31077740900d6bd98d56864, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -379,8 +383,8 @@ Transform:
   m_GameObject: {fileID: 387169269}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.03, y: 0, z: 0}
+  m_LocalScale: {x: 3, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -787,7 +791,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

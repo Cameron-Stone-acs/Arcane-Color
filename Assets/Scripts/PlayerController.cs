@@ -35,13 +35,18 @@ public class PlayerController : MonoBehaviour
         moveStrafeAmount = moveAction.ReadValue<Vector2>().x;
 
         if (jumpAction.WasPressedThisFrame() && gd.isGrounded) jump = 1f;
-        else jump = 0f;
 
-        movement = transform.forward * moveForwardAmount + transform.right * moveStrafeAmount + transform.up * jump * jumpHeight;
+        movement = transform.forward * moveForwardAmount + transform.right * moveStrafeAmount;
     }
 
     private void FixedUpdate()
     {
-            rb.AddForce (movement * moveAcceleration * Time.fixedDeltaTime);
+        rb.AddForce(movement * moveAcceleration * Time.fixedDeltaTime);
+
+        if (jump == 1f)
+        {
+            rb.AddForce(transform.up * jump * jumpHeight);
+            jump = 0f;
+        }
     }
 }

@@ -12,13 +12,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GroundCheck gd;
 
     [Header("Base Settings")] //these values do not change during gameplay
-    [SerializeField] private float move_Acceleration;
-    [SerializeField] private float max_Speed;
-    [SerializeField] private float jump_Height;
-    [SerializeField] private float grounded_Drag;
-    [SerializeField] private float air_Drag;
-    [SerializeField] private float max_Speed_Drag;
+    [SerializeField] public const float default_Move_Acceleration = 1000;
+    [SerializeField] public const float max_Speed = 100;
+    [SerializeField] public const float default_Jump_Height = 250;
+    [SerializeField] public const float default_Grounded_Drag = 5;
+    [SerializeField] public const float air_Drag = 2;
+    [SerializeField] public const float max_Speed_Drag = 5;
 
+    [Header("Settings changed by other scripts")]
+    [SerializeField] public float move_Acceleration;
+    [SerializeField] public float jump_Height;
+    [SerializeField] public float grounded_Drag;
 
     private float move_Forward_Amount;
     private float move_Strafe_Amount;
@@ -30,6 +34,9 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
+        move_Acceleration = default_Move_Acceleration;
+        jump_Height = default_Jump_Height;
+        grounded_Drag = default_Grounded_Drag;
         moveAction = actions.FindAction("Move");
         jumpAction = actions.FindAction("Jump");
     }
@@ -61,5 +68,13 @@ public class PlayerController : MonoBehaviour
         if (Velocity.x + Velocity.z > max_Speed) rb.AddForce(new Vector3(movement.x * -max_Speed_Drag, 0f, movement.z * -max_Speed_Drag));
         if ((Velocity.x + Velocity.z > -0.05f && Velocity.x + Velocity.z < 0.05) && movement == Vector3.zero) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
 
+    }
+
+    public void Modify_Player_Controller(string variable_To_Change, float changed_Value) // Used to change a modifiable value i.e: Modify_Player_Controller(move_Acceleration, 200)
+    {
+        if (variable_To_Change == "move_Acceleration") move_Acceleration = changed_Value;
+        else if (variable_To_Change == "jump_Height") jump_Height = changed_Value;
+        else if (variable_To_Change == "grounded_Drag") grounded_Drag = changed_Value;
+        else Debug.Log("ERROR: variable_To_Change is invalid");
     }
 }

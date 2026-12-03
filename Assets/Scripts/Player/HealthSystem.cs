@@ -3,9 +3,9 @@ using UnityEngine;
 public class HealthSystem : MonoBehaviour
 {
     [Header("settings")]
-    [SerializeField] private float default_Max_Health;
-    [SerializeField] private float default_Health_Regen;
-    [SerializeField] private float default_Health_Regen_Delay;
+    [SerializeField] public const float default_Max_Health = 100;
+    [SerializeField] public const float default_Health_Regen = 1;
+    [SerializeField] public const float default_Health_Regen_Delay = 2;
 
     [Header("Settings changed by other scripts")]
     [SerializeField] public float max_Health;

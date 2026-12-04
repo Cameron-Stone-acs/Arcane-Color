@@ -349,6 +349,7 @@ MonoBehaviour:
     m_Priority: 0
   Spawn_Location: {fileID: 1587833570}
   Saved_Spell_Data: []
+  magic_Manager: {fileID: 0}
 --- !u!1 &361467335
 GameObject:
   m_ObjectHideFlags: 0

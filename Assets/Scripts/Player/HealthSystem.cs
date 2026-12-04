@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HealthSystem : MonoBehaviour
 {
-    [Header("settings")]
+    [Header("Settings")]
     [SerializeField] public const float default_Max_Health = 100;
     [SerializeField] public const float default_Health_Regen = 1;
     [SerializeField] public const float default_Health_Regen_Delay = 2;

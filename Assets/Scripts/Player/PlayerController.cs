@@ -30,7 +30,8 @@ public class PlayerController : MonoBehaviour
 
     private Vector3 movement;
 
-    public Vector3 Velocity;
+    private Vector3 Velocity;
+    public float absolute_Velocity;
 
     void Awake()
     {
@@ -51,6 +52,7 @@ public class PlayerController : MonoBehaviour
         movement = transform.forward * move_Forward_Amount + transform.right * move_Strafe_Amount;
 
         Velocity = rb.linearVelocity;
+        absolute_Velocity = Mathf.Abs(rb.linearVelocity.x) + Mathf.Abs(rb.linearVelocity.y) + Mathf.Abs(rb.linearVelocity.z);
     }
 
     private void FixedUpdate()
@@ -64,9 +66,10 @@ public class PlayerController : MonoBehaviour
         }
 
         if (gd.isGrounded && Velocity.x + Velocity.z < -0.5f && Velocity.x + Velocity.z > 0.5) rb.AddForce(new Vector3(Velocity.x * -grounded_Drag, 0, Velocity.z * -grounded_Drag));
+        else if (gd.isGrounded && Velocity.x + Velocity.z < -0.5f && Velocity.x + Velocity.z > 0.5 && movement == Vector3.zero) rb.AddForce(new Vector3(Velocity.x * -grounded_Drag * 5, 0, Velocity.z * -grounded_Drag * 5));
         else rb.AddForce(new Vector3(Velocity.x * -air_Drag, 0, Velocity.z * -air_Drag));
         if (Velocity.x + Velocity.z > max_Speed) rb.AddForce(new Vector3(movement.x * -max_Speed_Drag, 0f, movement.z * -max_Speed_Drag));
-        if ((Velocity.x + Velocity.z > -0.05f && Velocity.x + Velocity.z < 0.05) && movement == Vector3.zero) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+        if ((Velocity.x + Velocity.z > -0.5f && Velocity.x + Velocity.z < 0.5) && movement == Vector3.zero) rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
 
     }
 

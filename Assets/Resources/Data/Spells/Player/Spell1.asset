@@ -13,8 +13,17 @@ MonoBehaviour:
   m_Name: Spell1
   m_EditorClassIdentifier: Assembly-CSharp::Spell
   spellName: Fireball
-  cooldown: 0.5
+  cooldown: 5
   damage: 10
+  knockback: 1
+  heal: 0
+  projectile_Speed: 100
+  projectile_Size: 1
+  AOE_Effect_Size: 0
+  mana_Cost: 5
+  element_Attributes:
+  - FIre
   color: {r: 1, g: 0, b: 0, a: 0}
   icon: {fileID: 0}
-  projectilePrefab: {fileID: 8359417641153467322, guid: db3f6b7a8478e934ea5009a2cdaa26e0, type: 3}
+  projectile_PreFab: {fileID: 8359417641153467322, guid: db3f6b7a8478e934ea5009a2cdaa26e0, type: 3}
+  spell_sender: Player Physics Model

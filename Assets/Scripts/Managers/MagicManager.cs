@@ -15,10 +15,13 @@ public class MagicManager : MonoBehaviour
     [Header("Global")]
     [SerializeField] public float tick_Rate = 0.5f; // how long before one tick occurs in seconds
 
-    float current_Mana;
+    private UIManager UI_Manager;
+
+    public float current_Mana;
 
     void Awake()
     {
+        UI_Manager = UIManager.Instance;
         current_Mana = default_Max_Mana;
         max_Mana = default_Max_Mana;
         mana_Regen = default_Mana_Regen;
@@ -33,18 +36,26 @@ public class MagicManager : MonoBehaviour
     {
         if (other.CompareTag("Spell"))
         {
-
+            UI_Manager.Update_Dynamic_HUD_Elements();
+            Debug.Log("Hit");
+        }
+    }
+    private void OnParticleCollision(GameObject collision)
+    {
+        if (collision.CompareTag("Spell"))
+        {
+            UI_Manager.Update_Dynamic_HUD_Elements();
         }
     }
 
-    public void Do_Magic_Stuff(SpellData spell_Data)
+    public void Subtract_Spell_Cost(float mana_Cost)
     {
-        current_Mana -= spell_Data.mana_Cost;
+        current_Mana -= mana_Cost;
+        UI_Manager.Update_Dynamic_HUD_Elements();
     }
-
-    public bool Can_Cast_This_Spell(SpellData spellData)
+    public bool Cast_This_Spell(float mana_Cost)
     {
-        if (current_Mana - spellData.mana_Cost < 0) return false;
+        if (current_Mana - mana_Cost < 0) return false;
         return true;
     }
 }

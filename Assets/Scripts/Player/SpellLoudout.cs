@@ -25,8 +25,9 @@ public class SpellLoudout : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        selected_Cast_PreFab = (int)Mathf.Repeat(selected_Cast_PreFab - (int)selected_Spell_Cast_Action.ReadValue<float>(), 6);
+        selected_Cast_PreFab = (int)Mathf.Repeat(selected_Cast_PreFab - (int) selected_Spell_Cast_Action.ReadValue<float>(), 6);
         if (selected_Spell_Cast_Action.triggered) UImanager.Update_Cast_Object_Image(selected_Cast_PreFab);
+
         if (selected_Spell_Slot_Action.triggered) 
         { 
             currentSlot = (int)actions.FindAction("Switch").ReadValue<float>();    

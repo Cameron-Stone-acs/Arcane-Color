@@ -10,15 +10,17 @@ public class CastController : MonoBehaviour
     [SerializeField] private Transform camera_Transform;
 
     private SpellLoudout spell_Loudout_Script;
+    MagicManager magic_Manager;
+
     public GameObject[] Spell_Cast_PreFabs;
+    private GameObject barrage_Object;
+
     private int Current_Spell = 1;
     [SerializeField] private SpellData[] Saved_Spell_Data;
-    MagicManager magic_Manager;
+    private float[] lastCastTimeBySlot;
 
     float time_since_last_cast = 0;
     float cast_cooldown;
-
-    bool barrage_Is_Active = false;
 
     void Awake()
     {
@@ -34,37 +36,61 @@ public class CastController : MonoBehaviour
         Saved_Spell_Data[4] = Resources.Load<SpellData>("Data/Spells/Player/Spell5");
         Saved_Spell_Data[5] = Resources.Load<SpellData>("Data/Spells/Player/Spell6");
         Saved_Spell_Data[6] = Resources.Load<SpellData>("Data/Spells/Player/Spell7");
+
+        lastCastTimeBySlot = new float[Saved_Spell_Data.Length];
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-        if (Attack_Action.IsPressed())
+        bool is_Attack_Action_Pressed = false;
+        if (Attack_Action.WasPerformedThisFrame()) is_Attack_Action_Pressed = true;
+        else if (Attack_Action.WasReleasedThisFrame()) is_Attack_Action_Pressed = false;
+
+        if (Attack_Action.WasReleasedThisFrame() && barrage_Object != null)
         {
-            SpellData Current_Spell_Data = Saved_Spell_Data[Current_Spell - 1];
+            barrage_Object.GetComponent<ParticleSystem>().Stop();
+            Destroy(barrage_Object, 2f);
+        }
+
+        if (is_Attack_Action_Pressed)
+        {
             Current_Spell = spell_Loudout_Script.currentSlot;
+            SpellData Current_Spell_Data = Saved_Spell_Data[Current_Spell - 1];
+
             cast_cooldown = Current_Spell_Data.cooldown;
-            if (magic_Manager.Cast_This_Spell(Current_Spell_Data.mana_Cost) && (Time.time - time_since_last_cast > cast_cooldown || barrage_Is_Active)) //spells do not get velocity applied to object rotation (don't know why)
+            Current_Spell_Data.spell_sender = gameObject.name;
+            Color Current_Spell_Color = Current_Spell_Data.color;
+            int projectile_prefab_index = spell_Loudout_Script.selected_Cast_PreFab;
+
+            if (magic_Manager.Cast_This_Spell(Current_Spell_Data.mana_Cost) && !(Time.time - time_since_last_cast <= cast_cooldown))
             {
-                if (spell_Loudout_Script.selected_Cast_PreFab < 4 || spell_Loudout_Script.selected_Cast_PreFab > 3)
+                if (Current_Spell_Data.is_Tap_Spell)
                 {
-                    Debug.Log("running");
-                   // magic_Manager.Subtract_Spell_Cost(Current_Spell_Data.mana_Cost);
-                    Current_Spell_Data.projectile_PreFab = Spell_Cast_PreFabs[spell_Loudout_Script.selected_Cast_PreFab];
-                    Current_Spell_Data.spell_sender = gameObject.name;
-                    GameObject Current_Spell_Object = Instantiate(Current_Spell_Data.projectile_PreFab, Spawn_Location.position, camera_Transform.rotation);
-                    Current_Spell_Object.GetComponent<Rigidbody>().AddForce(Current_Spell_Data.projectile_Speed * Spell_Cast_PreFabs[spell_Loudout_Script.selected_Cast_PreFab].GetComponent<Projectile>().speed_Modifier * Current_Spell_Object.transform.forward);
-                    Current_Spell_Object.transform.localScale = Current_Spell_Data.projectile_Size * Spell_Cast_PreFabs[spell_Loudout_Script.selected_Cast_PreFab].GetComponent<Projectile>().size_Modifier * Vector3.one;
+                    Debug.Log("running tap spell");
+
+                    GameObject projectile_prefab = Spell_Cast_PreFabs[projectile_prefab_index];
+                    Projectile projectile = projectile_prefab.GetComponent<Projectile>();
+
+                    GameObject projectile_object = Instantiate(projectile_prefab, Spawn_Location.position, camera_Transform.rotation);
+                    projectile_object.GetComponent<Rigidbody>().AddForce(Current_Spell_Data.projectile_Speed * projectile.speed_Modifier * projectile_object.transform.forward);
+                    projectile_object.transform.localScale = Current_Spell_Data.projectile_Size * projectile.size_Modifier * Vector3.one;
+
+                    projectile_object.GetComponent<SpriteRenderer>().material.color = Current_Spell_Color;
+
                     time_since_last_cast = Time.time;
                 }
-                else if (spell_Loudout_Script.selected_Cast_PreFab == 3) // needs to spawn the barrage spell in and keep it locked to the player till the mouse is released
+                else if (Current_Spell_Data.is_Hold_Spell)
                 {
+                    barrage_Object = Instantiate(Current_Spell_Data.projectile_PreFab, Spawn_Location.position, camera_Transform.rotation, Spawn_Location);
 
+                    ParticleSystem barrage_Object_ParticleSystem = barrage_Object.GetComponent<ParticleSystem>();
+                    var main = barrage_Object_ParticleSystem.main;
+                    main.startColor = Current_Spell_Color;
+
+                    barrage_Object_ParticleSystem.Play();
                 }
-                else if (spell_Loudout_Script.selected_Cast_PreFab > 4) Debug.Log("apply effect/extrude placeholder");
             }
-            else Debug.Log("Broke");
         }
     }
 }

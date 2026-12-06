@@ -23,7 +23,9 @@ MonoBehaviour:
   mana_Cost: 5
   element_Attributes:
   - FIre
-  color: {r: 1, g: 0, b: 0, a: 0}
+  color: {r: 0, g: 1, b: 0.027071953, a: 0}
   icon: {fileID: 0}
-  projectile_PreFab: {fileID: 8359417641153467322, guid: db3f6b7a8478e934ea5009a2cdaa26e0, type: 3}
+  projectile_PreFab: {fileID: 1602470228003883197, guid: 0c0332b6b2229bc4caf8c4d27d425bad, type: 3}
   spell_sender: Player Physics Model
+  is_Hold_Spell: 1
+  is_Tap_Spell: 0

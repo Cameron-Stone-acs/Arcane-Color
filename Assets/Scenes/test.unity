@@ -618,7 +618,6 @@ GameObject:
   - component: {fileID: 274541629}
   - component: {fileID: 274541628}
   - component: {fileID: 274541632}
-  - component: {fileID: 274541633}
   - component: {fileID: 274541634}
   - component: {fileID: 274541635}
   - component: {fileID: 274541636}
@@ -763,49 +762,6 @@ MonoBehaviour:
   jump_Height: 0
   grounded_Drag: 0
   absolute_Velocity: 0
---- !u!114 &274541633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 274541627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae51740f0466db948abf04931e777485, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpellSlots
-  actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  selected_Spell_Slot_Action:
-    m_Name: Selected_Spell_Slot_Action
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 13582926-2611-466f-91ff-9aede350727c
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-    m_Priority: 0
-  selected_Spell_Cast_Action:
-    m_Name: Selected_Spell_Cast_Action
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: b419ec09-4b4e-4137-9314-bba06e999db9
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-    m_Priority: 0
-  currentSlot: 1
-  selected_Cast_PreFab: 0
-  slots:
-  - {fileID: 11400000, guid: f31ade8e154162b4dba470b98ffbe150, type: 2}
-  - {fileID: 11400000, guid: fbb4f07bda0f4a744b728752719653ce, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &274541634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -846,13 +802,18 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  selected_Spell_Slot_Action:
+    m_Name: Selected_Spell_Slot_Action
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 5949c4ed-6855-42c5-9534-50bcfa78d48a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   Spawn_Location: {fileID: 1587833570}
   camera_Transform: {fileID: 667777466}
-  Spell_Cast_PreFabs:
-  - {fileID: 8359417641153467322, guid: db3f6b7a8478e934ea5009a2cdaa26e0, type: 3}
-  - {fileID: 2463571087408161392, guid: 0fec96582492f2448b795509fceb0ce1, type: 3}
-  - {fileID: 1602470228003883197, guid: 0c0332b6b2229bc4caf8c4d27d425bad, type: 3}
-  - {fileID: 4090612032428308495, guid: f343ff795457e9a43a4ca6e318b54047, type: 3}
   Saved_Spell_Data: []
 --- !u!114 &274541636
 MonoBehaviour:

@@ -27,5 +27,10 @@ MonoBehaviour:
   icon: {fileID: 0}
   projectile_PreFab: {fileID: 1602470228003883197, guid: 0c0332b6b2229bc4caf8c4d27d425bad, type: 3}
   spell_sender: Player Physics Model
-  is_Hold_Spell: 1
-  is_Tap_Spell: 0
+  AOE: 0
+  Barrage: 1
+  Effect: 0
+  Explosion: 0
+  Extrude: 0
+  Projectile: 0
+  Surface_Effect: 0

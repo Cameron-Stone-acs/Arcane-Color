@@ -19,7 +19,5 @@ public class SpellData : ScriptableObject
     public Sprite icon;
     public GameObject projectile_PreFab;
     public string spell_sender;
-
-    public bool is_Hold_Spell;  // Meaning a spell like "barrage" where the player holds down the button to keep casting it
-    public bool is_Tap_Spell;  // Meaning a spell like "projectile" where the player taps the button to cast it once
+    public bool AOE = false, Barrage = false, Effect = false, Explosion = false, Extrude = false, Projectile = false, Surface_Effect = false;
 }
